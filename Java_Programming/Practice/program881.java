@@ -1,12 +1,9 @@
-// Binary Search ; sort add krne
-
 import java.util.*;
 
 interface GetterSetter
 {
     void Accept();
     void Display();
-
 }
 
 class ArrayX implements GetterSetter
@@ -34,8 +31,7 @@ class ArrayX implements GetterSetter
 
     public void Display()
     {
-
-        System.out.println("Elements of  an array");
+        System.out.println("Elements of the array are : ");
 
         for(int i = 0; i < this.iSize; i++)
         {
@@ -44,18 +40,15 @@ class ArrayX implements GetterSetter
 
         System.out.println();
     }
-
 }
 
-// cannot be extended by othe classes
 final class Searching extends ArrayX
 {
     public Searching(int iSize)
     {
-        // It will call constructor of ArrayX class
-        super(iSize);    
+        super(iSize);
     }
-
+    
     public boolean LinearSearch(int iNo)
     {
         int i = 0;
@@ -68,7 +61,6 @@ final class Searching extends ArrayX
                 bFlag = true;
                 break;
             }
-
         }
 
         return bFlag;
@@ -77,11 +69,10 @@ final class Searching extends ArrayX
     public boolean BiDirectionalSearch(int iNo)
     {
         int iStart = 0, iEnd = 0;
+        boolean bFlag = false;
 
         iStart = 0;
-        iEnd = super.iSize - 1;
-
-        boolean bFlag = false;
+        iEnd = super.iSize-1;
 
         while(iStart <= iEnd)
         {
@@ -96,17 +87,15 @@ final class Searching extends ArrayX
         }
 
         return bFlag;
-
     }
 
     public boolean CheckSorted()
     {
-        int i = 0;
         boolean bFlag = true;
 
-        for(i = 0; i < iSize - 1; i++)
+        for(int i = 0; i < iSize-1; i++)
         {
-            if(Arr[i] > Arr[i + 1])
+            if(Arr[i] > Arr[i+1])
             {
                 bFlag = false;
                 break;
@@ -114,25 +103,20 @@ final class Searching extends ArrayX
         }
 
         return bFlag;
-
     }
 
     public boolean BinarySearch(int iNo)
     {
-        int iStart = 0;
-        int iEnd = 0;
-        int iMid = 0;
-
+        int iStart = 0, iEnd = 0, iMid = 0;
         boolean bFlag = false;
 
         if(CheckSorted() == false)
         {
-            // IMP
             return BiDirectionalSearch(iNo);
         }
-
+        
         iStart = 0;
-        iEnd = iSize - 1;
+        iEnd = iSize-1;
 
         while(iStart <= iEnd)
         {
@@ -143,43 +127,37 @@ final class Searching extends ArrayX
                 bFlag = true;
                 break;
             }
-            // Left Side
             else if(iNo < Arr[iMid])
             {
                 iEnd = iMid - 1;
             }
-
-            // Right Side
             else if(iNo > Arr[iMid])
             {
                 iStart = iMid + 1;
             }
-
         }
 
         return bFlag;
     }
 }
 
-
-public class program880
+class program880
 {
     public static void main(String A[])
     {
         Searching sobj = new Searching(7);
-
+        
         sobj.Accept();
+
         sobj.Display();
 
         if(sobj.BinarySearch(35))
         {
-            System.out.println("Element is present in Array");
+            System.out.println("Element is present");
         }
         else
         {
-            System.out.println("Element is not there in Array");
+            System.out.println("Element is not present");
         }
     }
 }
-
-
